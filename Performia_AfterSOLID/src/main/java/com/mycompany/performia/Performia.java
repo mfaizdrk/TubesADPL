@@ -1,0 +1,43 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ */
+
+package com.mycompany.performia;
+import com.mycompany.performia.repository.*;
+import com.mycompany.performia.user.*;
+import com.mycompany.performia.announcement.*;
+/**
+ *
+ * @author ARTHES
+ */
+public class Performia {
+    public static void initDummyData() {
+        
+        KaryawanRepository karyawanRepo = RepositoryManager.getKaryawanRepository();
+        ManagerRepository managerRepo = RepositoryManager.getManagerRepository();
+        PengumumanRepository pengumumanRepo = RepositoryManager.getPengumumanRepository();
+        
+        Manajer m1 = new Manajer("M01", "Anti", "anti@mail", "anti123");
+        managerRepo.add(m1);
+        
+        Karyawan k1 = new Karyawan("K01", "Arthes", "arthes@mail", "arthes123", "IT", 1100);
+        Karyawan k2 = new Karyawan("K02", "Faiz", "faiz@mail", "faiz123", "IT", 1200);
+        Karyawan k3 = new Karyawan("K03", "Zefa", "zefa@mail", "zefa123", "IT", 800);
+        Karyawan k4 = new Karyawan("K04", "Aziz", "aziz@mail", "aziz123", "IT", 900);
+        Karyawan k5 = new Karyawan("K05", "Haikal", "haikal@mail", "haikal123", "IT", 1050);
+        karyawanRepo.add(k1);
+        karyawanRepo.add(k2);
+        karyawanRepo.add(k3);
+        karyawanRepo.add(k4);
+        karyawanRepo.add(k5);
+        System.out.println("Stok dummy Karyawan berhasil dimuat!");
+        
+        Pengumuman p1 = new Pengumuman("1", "Pengumuman Rapat Divisi", "");
+        Pengumuman p2 = new Pengumuman("2", "Pengumuman Pelatihan Keterampilan Komunikasi", "");
+        Pengumuman p3 = new Pengumuman("3", "Peringatan Perbaikan Sistem", "");
+        pengumumanRepo.add(p1);
+        pengumumanRepo.add(p2);
+        pengumumanRepo.add(p3);
+        
+    }
+}
