@@ -20,16 +20,20 @@ public class Performia {
         Manajer m1 = new Manajer("M01", "Anti", "anti@mail", "anti123");
         managerRepo.add(m1);
         
-        Karyawan k1 = new Karyawan("K01", "Arthes", "arthes@mail", "arthes123", "IT", 1100);
-        Karyawan k2 = new Karyawan("K02", "Faiz", "faiz@mail", "faiz123", "IT", 1200);
-        Karyawan k3 = new Karyawan("K03", "Zefa", "zefa@mail", "zefa123", "IT", 800);
-        Karyawan k4 = new Karyawan("K04", "Aziz", "aziz@mail", "aziz123", "IT", 900);
-        Karyawan k5 = new Karyawan("K05", "Haikal", "haikal@mail", "haikal123", "IT", 1050);
+        Karyawan k1 = new Karyawan("K01", "Arthes", "arthes@mail", "arthes123", "UI/UX", 1100);
+        Karyawan k2 = new Karyawan("K02", "Faiz", "faiz@mail", "faiz123", "Programmer", 1200);
+        Karyawan k3 = new Karyawan("K03", "Zefa", "zefa@mail", "zefa123", "Programmer", 800);
+        Karyawan k4 = new Karyawan("K04", "Aziz", "aziz@mail", "aziz123", "QA Tester", 900);
+        Karyawan k5 = new Karyawan("K05", "Haikal", "haikal@mail", "haikal123", "UI/UX", 1050);
+        Karyawan k6 = new Karyawan("K06", "Abdul", "abdul@mail", "abdul123", "QA Tester", 700);
+        Karyawan k7 = new Karyawan("K07", "Bobi", "bobi@mail", "bobi123", "Programmer", 850);
         karyawanRepo.add(k1);
         karyawanRepo.add(k2);
         karyawanRepo.add(k3);
         karyawanRepo.add(k4);
         karyawanRepo.add(k5);
+        karyawanRepo.add(k6);
+        karyawanRepo.add(k7);
         System.out.println("Stok dummy Karyawan berhasil dimuat!");
         
         Pengumuman p1 = new Pengumuman("1", "Pengumuman Rapat Divisi", "");

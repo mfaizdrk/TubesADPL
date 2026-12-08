@@ -41,17 +41,19 @@ public class PanelRanking_GUI extends javax.swing.JPanel {
         
         model.setRowCount(0);
 
-        List<Ranking> rankingList = rankingService.generateRanking();
+        List<Ranking> rankingList = rankingService.generateRanking("Programmer");
         
         for(int i = 0; i < rankingList.size(); i++){
             Ranking rank = rankingList.get(i);
-            model.addRow(new Object[]{ 
+            if(rank.getDivisi() == "Programmer"){
+                model.addRow(new Object[]{ 
                 String.valueOf(i + 1),
                 rank.getNamaKaryawan(), 
                 rank.getPeriode(), 
                 rank.getSkorAkhir() + " XP", 
                 rank.getReward().getNamaReward() 
             });
+            }
         }
     }
 
@@ -68,7 +70,9 @@ public class PanelRanking_GUI extends javax.swing.JPanel {
         jLabel2 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jtRanking = new javax.swing.JTable();
+        cbRanking = new javax.swing.JComboBox<>();
 
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel2.setText("Ranking");
 
         jtRanking.setModel(new javax.swing.table.DefaultTableModel(
@@ -89,24 +93,31 @@ public class PanelRanking_GUI extends javax.swing.JPanel {
         });
         jScrollPane1.setViewportView(jtRanking);
 
+        cbRanking.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Programmer", "UI/UX", "QA Tester" }));
+        cbRanking.addActionListener(this::cbRankingActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel2)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 484, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(cbRanking, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 484, Short.MAX_VALUE))
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(jLabel2)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(cbRanking, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 275, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 265, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -127,8 +138,66 @@ public class PanelRanking_GUI extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void cbRankingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbRankingActionPerformed
+        DefaultTableModel model = (DefaultTableModel) jtRanking.getModel();
+        
+        
+        switch(cbRanking.getSelectedIndex()){
+            case 0:
+                model.setRowCount(0);
+                List<Ranking> rankingListProgrammer = rankingService.generateRanking("Programmer");
+                for(int i = 0; i < rankingListProgrammer.size(); i++){
+                    Ranking rank = rankingListProgrammer.get(i);
+                    if(rank.getDivisi() == "Programmer"){
+                        model.addRow(new Object[]{ 
+                        String.valueOf(i + 1),
+                        rank.getNamaKaryawan(), 
+                        rank.getPeriode(), 
+                        rank.getSkorAkhir() + " XP", 
+                        rank.getReward().getNamaReward() 
+                        });
+                    }
+                }
+                break;
+            case 1:
+                model.setRowCount(0);
+                List<Ranking> rankingListUIUX = rankingService.generateRanking("UI/UX");
+                for(int i = 0; i < rankingListUIUX.size(); i++){
+                    Ranking rank = rankingListUIUX.get(i);
+                    if(rank.getDivisi() == "UI/UX"){
+                        model.addRow(new Object[]{ 
+                        String.valueOf(i + 1),
+                        rank.getNamaKaryawan(), 
+                        rank.getPeriode(), 
+                        rank.getSkorAkhir() + " XP", 
+                        rank.getReward().getNamaReward() 
+                        });
+                    }
+                }
+                break;
+            case 2:
+                model.setRowCount(0);
+                List<Ranking> rankingListQATester = rankingService.generateRanking("QA Tester");
+                for(int i = 0; i < rankingListQATester.size(); i++){
+                    Ranking rank = rankingListQATester.get(i);
+                    if(rank.getDivisi() == "QA Tester"){
+                        model.addRow(new Object[]{ 
+                        String.valueOf(i + 1),
+                        rank.getNamaKaryawan(), 
+                        rank.getPeriode(), 
+                        rank.getSkorAkhir() + " XP", 
+                        rank.getReward().getNamaReward() 
+                        });
+                    }
+                }
+                break;
+        }
+        
+    }//GEN-LAST:event_cbRankingActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JComboBox<String> cbRanking;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;

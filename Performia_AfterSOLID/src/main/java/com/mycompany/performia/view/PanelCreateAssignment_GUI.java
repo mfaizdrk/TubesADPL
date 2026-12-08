@@ -60,7 +60,7 @@ public class PanelCreateAssignment_GUI extends javax.swing.JPanel {
             Reward reward = new Reward ("", "");
             LocalDate sekarang = LocalDate.now();
             String bulanTahun = sekarang.format(java.time.format.DateTimeFormatter.ofPattern("MMMM yyyy"));
-            Ranking rank = new Ranking(bulanTahun, k.getNama(), k.getTotalXP(), reward);
+            Ranking rank = new Ranking(bulanTahun, k.getNama(), k.getTotalXP(), reward, k.getDivisi());
             
             model.addRow(new Object[]{ 
                 String.valueOf(i + 1),

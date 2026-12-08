@@ -12,5 +12,5 @@ import java.util.List;
  * @author faizd
  */
 public interface IRankingService {
-    List<Ranking> generateRanking();
+    List<Ranking> generateRanking(String divisi);
 }

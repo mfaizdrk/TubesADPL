@@ -13,12 +13,14 @@ public class Ranking {
     private String namaKaryawan;
     private int skorAkhir;
     private Reward reward;
+    private String divisi;
 
-    public Ranking(String periode, String namaKaryawan, int skorAkhir, Reward reward) {
+    public Ranking(String periode, String namaKaryawan, int skorAkhir, Reward reward, String divisi) {
         this.periode = periode;
         this.namaKaryawan = namaKaryawan;
         this.skorAkhir = skorAkhir;
         this.reward = reward;
+        this.divisi = divisi;
     }
 
     public String getNamaKaryawan() {
@@ -35,6 +37,10 @@ public class Ranking {
     
     public Reward getReward(){
         return reward;
+    }
+    
+    public String getDivisi(){
+        return divisi;
     }
 
 }

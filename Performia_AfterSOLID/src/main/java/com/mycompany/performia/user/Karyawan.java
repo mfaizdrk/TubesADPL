@@ -9,12 +9,12 @@ package com.mycompany.performia.user;
  * @author ARTHES
  */
 public class Karyawan extends Pengguna{
-    private String idDivisi;
+    private String divisi;
     private int totalXP;
   
-    public Karyawan(String idUser, String nama, String email, String password, String idDivisi, int totalXP) {
+    public Karyawan(String idUser, String nama, String email, String password, String divisi, int totalXP) {
         super(idUser, nama, email, password);
-        this.idDivisi = idDivisi;
+        this.divisi = divisi;
         this.totalXP = totalXP;   
     }
 
@@ -25,6 +25,10 @@ public class Karyawan extends Pengguna{
 
     public int getTotalXP(){
         return totalXP;
+    }
+    
+    public String getDivisi(){
+        return divisi;
     }
 
 }

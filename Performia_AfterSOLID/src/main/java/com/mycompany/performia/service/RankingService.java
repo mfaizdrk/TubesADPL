@@ -28,9 +28,15 @@ public class RankingService implements IRankingService{
     }
     
     @Override
-    public List<Ranking> generateRanking() {
+    public List<Ranking> generateRanking(String divisi) {
 
-        List<Karyawan> sortedKaryawan = new ArrayList<>(karyawanRepo.getAll());
+        List<Karyawan> sortedKaryawan = new ArrayList<>();
+        
+        for (Karyawan k : karyawanRepo.getAll()) {
+            if (k.getDivisi() != null && k.getDivisi().equalsIgnoreCase(divisi)) {
+                sortedKaryawan.add(k);
+            }
+        }
 
         Collections.sort(sortedKaryawan, new Comparator<Karyawan>() {
                 @Override
@@ -56,7 +62,7 @@ public class RankingService implements IRankingService{
             LocalDate sekarang = LocalDate.now();
             String bulanTahun = sekarang.format(java.time.format.DateTimeFormatter.ofPattern("MMMM yyyy"));
 
-            Ranking ranking = new Ranking(bulanTahun, sortedKaryawan.get(i).getNama(), sortedKaryawan.get(i).getTotalXP(), reward);
+            Ranking ranking = new Ranking(bulanTahun, sortedKaryawan.get(i).getNama(), sortedKaryawan.get(i).getTotalXP(), reward, sortedKaryawan.get(i).getDivisi());
 
             hasilRanking.add(ranking);
         }
