@@ -9,10 +9,14 @@ package com.mycompany.performia.user;
  * @author faizd
  */
 public class Manajer extends Pengguna{
+    private String divisi;
     
-    public Manajer(String idUser, String nama, String email, String password){
+    public Manajer(String idUser, String nama, String email, String password, String divisi){
         super(idUser, nama, email, password);
+        this.divisi = divisi;
     }
     
-    
+    public String getDivisi(){
+        return divisi;
+    }
 }

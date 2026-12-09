@@ -70,4 +70,22 @@ public class RankingService implements IRankingService{
         return hasilRanking;
     }
     
+    @Override
+    public boolean updateSkorKaryawan(String namaKaryawan, int skorBaru, String divisiManajer) {
+    if (namaKaryawan == null || namaKaryawan.isBlank() || divisiManajer == null || divisiManajer.isBlank() || skorBaru < 0) {
+        return false;
+    }
+
+    for (Karyawan k : karyawanRepo.getAll()) {
+        if (k.getNama() != null && k.getNama().equals(namaKaryawan)) {
+            if(k.getDivisi() == null || !k.getDivisi().equalsIgnoreCase(divisiManajer)){
+                return false;
+            }
+            k.setTotalXP(skorBaru);
+            return true;
+        }
+    }
+    return false;
+}
+    
 }

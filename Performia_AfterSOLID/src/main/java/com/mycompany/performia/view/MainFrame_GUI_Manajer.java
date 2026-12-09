@@ -34,7 +34,7 @@ public class MainFrame_GUI_Manajer extends javax.swing.JFrame {
         dashboard = new PanelDashboard_GUI_Manajer(manajerAktif);
         PanelCreateAssignment_GUI createAssignment = new PanelCreateAssignment_GUI();
         reviewAssignment = new PanelReviewAssignment_GUI(manajerAktif);
-        PanelRanking_GUI ranking = new PanelRanking_GUI();
+        PanelRanking_GUI_Manajer ranking = new PanelRanking_GUI_Manajer(manajerAktif.getDivisi());
 
         panelMenu.add(dashboard, "Dashboard");
         panelMenu.add(createAssignment, "Create Assignment");

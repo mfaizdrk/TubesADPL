@@ -42,5 +42,9 @@ public class Ranking {
     public String getDivisi(){
         return divisi;
     }
+    
+    public void setSkorAkhir(int skor){
+        this.skorAkhir = skorAkhir;
+    }
 
 }

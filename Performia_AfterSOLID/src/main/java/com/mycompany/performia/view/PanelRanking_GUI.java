@@ -45,7 +45,7 @@ public class PanelRanking_GUI extends javax.swing.JPanel {
         
         for(int i = 0; i < rankingList.size(); i++){
             Ranking rank = rankingList.get(i);
-            if(rank.getDivisi() == "Programmer"){
+            if(rank.getDivisi().equalsIgnoreCase(cbRanking.getSelectedItem().toString())){
                 model.addRow(new Object[]{ 
                 String.valueOf(i + 1),
                 rank.getNamaKaryawan(), 
@@ -139,60 +139,7 @@ public class PanelRanking_GUI extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void cbRankingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbRankingActionPerformed
-        DefaultTableModel model = (DefaultTableModel) jtRanking.getModel();
-        
-        
-        switch(cbRanking.getSelectedIndex()){
-            case 0:
-                model.setRowCount(0);
-                List<Ranking> rankingListProgrammer = rankingService.generateRanking("Programmer");
-                for(int i = 0; i < rankingListProgrammer.size(); i++){
-                    Ranking rank = rankingListProgrammer.get(i);
-                    if(rank.getDivisi() == "Programmer"){
-                        model.addRow(new Object[]{ 
-                        String.valueOf(i + 1),
-                        rank.getNamaKaryawan(), 
-                        rank.getPeriode(), 
-                        rank.getSkorAkhir() + " XP", 
-                        rank.getReward().getNamaReward() 
-                        });
-                    }
-                }
-                break;
-            case 1:
-                model.setRowCount(0);
-                List<Ranking> rankingListUIUX = rankingService.generateRanking("UI/UX");
-                for(int i = 0; i < rankingListUIUX.size(); i++){
-                    Ranking rank = rankingListUIUX.get(i);
-                    if(rank.getDivisi() == "UI/UX"){
-                        model.addRow(new Object[]{ 
-                        String.valueOf(i + 1),
-                        rank.getNamaKaryawan(), 
-                        rank.getPeriode(), 
-                        rank.getSkorAkhir() + " XP", 
-                        rank.getReward().getNamaReward() 
-                        });
-                    }
-                }
-                break;
-            case 2:
-                model.setRowCount(0);
-                List<Ranking> rankingListQATester = rankingService.generateRanking("QA Tester");
-                for(int i = 0; i < rankingListQATester.size(); i++){
-                    Ranking rank = rankingListQATester.get(i);
-                    if(rank.getDivisi() == "QA Tester"){
-                        model.addRow(new Object[]{ 
-                        String.valueOf(i + 1),
-                        rank.getNamaKaryawan(), 
-                        rank.getPeriode(), 
-                        rank.getSkorAkhir() + " XP", 
-                        rank.getReward().getNamaReward() 
-                        });
-                    }
-                }
-                break;
-        }
-        
+        loadRankingData();
     }//GEN-LAST:event_cbRankingActionPerformed
 
 

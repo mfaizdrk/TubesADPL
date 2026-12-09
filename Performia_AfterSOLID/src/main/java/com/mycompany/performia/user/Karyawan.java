@@ -30,5 +30,9 @@ public class Karyawan extends Pengguna{
     public String getDivisi(){
         return divisi;
     }
+    
+    public void setTotalXP(int totalXP){
+        this.totalXP = totalXP;
+    }
 
 }

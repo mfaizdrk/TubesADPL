@@ -17,7 +17,7 @@ public class Performia {
         ManagerRepository managerRepo = RepositoryManager.getManagerRepository();
         PengumumanRepository pengumumanRepo = RepositoryManager.getPengumumanRepository();
         
-        Manajer m1 = new Manajer("M01", "Anti", "anti@mail", "anti123");
+        Manajer m1 = new Manajer("M01", "Anti", "anti@mail", "anti123", "Programmer");
         managerRepo.add(m1);
         
         Karyawan k1 = new Karyawan("K01", "Arthes", "arthes@mail", "arthes123", "UI/UX", 1100);
