@@ -14,4 +14,6 @@ import java.util.List;
 public interface IRankingService {
     List<Ranking> generateRanking(String divisi);
     boolean updateSkorKaryawan(String namaKaryawan, int skorBaru, String divisiManajer);
+    boolean isKaryawanTerpilih(int selectedRow);
+    boolean isDivisiSesuai(String namaKaryawan, String divisiManajer);
 }

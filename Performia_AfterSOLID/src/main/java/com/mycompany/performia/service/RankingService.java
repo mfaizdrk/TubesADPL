@@ -72,7 +72,7 @@ public class RankingService implements IRankingService{
     
     @Override
     public boolean updateSkorKaryawan(String namaKaryawan, int skorBaru, String divisiManajer) {
-    if (namaKaryawan == null || namaKaryawan.isBlank() || divisiManajer == null || divisiManajer.isBlank() || skorBaru < 0) {
+    if (!isDivisiSesuai(namaKaryawan, divisiManajer) || skorBaru < 0) {
         return false;
     }
 
@@ -86,6 +86,26 @@ public class RankingService implements IRankingService{
         }
     }
     return false;
-}
+    }
+    
+    @Override
+    public boolean isKaryawanTerpilih(int selectedRow){
+        return selectedRow >= 0;
+    }
+    
+    @Override
+    public boolean isDivisiSesuai (String namaKaryawan, String divisiManajer){
+        if (namaKaryawan == null || namaKaryawan.isBlank()
+            || divisiManajer == null || divisiManajer.isBlank()) {
+        return false;
+    }
+
+    for (Karyawan k : karyawanRepo.getAll()) {
+        if (k.getNama() != null && k.getNama().equals(namaKaryawan)) {
+            return k.getDivisi() != null && k.getDivisi().equalsIgnoreCase(divisiManajer);
+        }
+    }
+    return false;
+    }
     
 }

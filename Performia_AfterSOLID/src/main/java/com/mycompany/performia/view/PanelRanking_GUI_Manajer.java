@@ -160,18 +160,18 @@ public class PanelRanking_GUI_Manajer extends javax.swing.JPanel {
         int pilihKaryawan = tabelRanking.getSelectedRow();
         List<Ranking> rankingList = rankingService.generateRanking(cbRanking.getSelectedItem().toString());
         
-        if (pilihKaryawan == -1) {
+        if (!rankingService.isKaryawanTerpilih(pilihKaryawan)) {
             JOptionPane.showMessageDialog(this,"Pilih karyawan terlebih dahulu!");
             return;
         } 
-        
-        if(pilihKaryawan >= rankingList.size()){
-            JOptionPane.showMessageDialog(this, "Data ranking tidak ditemukan.");
-            return;
-        }
-        
+//        
+//        if(pilihKaryawan >= rankingList.size()){
+//            JOptionPane.showMessageDialog(this, "Data ranking tidak ditemukan.");
+//            return;
+//        }
+//        
         Ranking rankingTerpilih = rankingList.get(pilihKaryawan);
-        if (divisiManajer == null || !divisiManajer.equalsIgnoreCase(rankingTerpilih.getDivisi())) {
+        if (!rankingService.isDivisiSesuai(rankingTerpilih.getNamaKaryawan(), divisiManajer)) {
             JOptionPane.showMessageDialog( this, "Anda hanya dapat mengubah skor karyawan pada divisi " + divisiManajer + ".");
             return;
         }
@@ -180,7 +180,7 @@ public class PanelRanking_GUI_Manajer extends javax.swing.JPanel {
         if (inputSkor == null) {
             return;
         }
-        
+    
         try {
             int skorBaru = Integer.parseInt(inputSkor.trim());
             boolean berhasil = rankingService.updateSkorKaryawan(rankingTerpilih.getNamaKaryawan(), skorBaru, divisiManajer);
