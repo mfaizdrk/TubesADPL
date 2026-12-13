@@ -9,6 +9,7 @@ import com.mycompany.performia.service.AuthenticationService;
 import com.mycompany.performia.user.Karyawan;
 import com.mycompany.performia.user.Manajer;
 import com.mycompany.performia.user.Pengguna;
+import com.mycompany.performia.user.SuperAdmin;
 import javax.swing.JOptionPane;
 
 /**
@@ -143,7 +144,12 @@ public class Login extends javax.swing.JFrame {
             MainFrame_GUI_Karyawan guiKaryawan =new MainFrame_GUI_Karyawan(pengguna);
             guiKaryawan.setVisible(true);
             this.dispose();
-        }
+        } else if (pengguna instanceof SuperAdmin) {
+            JOptionPane.showMessageDialog(this, "Berhasil login sebagai Super Admin!");
+            MainFrame_GUI_SuperAdmin guiSA = new MainFrame_GUI_SuperAdmin(pengguna);
+            guiSA.setVisible(true);
+            this.dispose();
+}
         
     }//GEN-LAST:event_bLoginActionPerformed
 

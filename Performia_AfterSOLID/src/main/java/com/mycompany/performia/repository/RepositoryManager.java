@@ -14,6 +14,8 @@ public class RepositoryManager {
     private static final ManagerRepository MANAGER_REPOSITORY = new ManagerRepository();
 
     private static final PengumumanRepository PENGUMUMAN_REPOSITORY = new PengumumanRepository();
+    
+    private static final SuperAdminRepository SUPERADMIN_REPOSITORY = new SuperAdminRepository();
 
     public static KaryawanRepository getKaryawanRepository() {
         return KARYAWAN_REPOSITORY;
@@ -25,5 +27,9 @@ public class RepositoryManager {
 
     public static PengumumanRepository getPengumumanRepository() {
         return PENGUMUMAN_REPOSITORY;
+    }
+    
+    public static SuperAdminRepository getSuperAdminRepository() {
+        return SUPERADMIN_REPOSITORY;
     }
 }

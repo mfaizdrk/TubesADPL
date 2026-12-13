@@ -15,7 +15,8 @@ import com.mycompany.performia.repository.*;
 public class AuthenticationService implements IAuthenticationService{
     private final KaryawanRepository karyawanRepo = RepositoryManager.getKaryawanRepository();
     private final ManagerRepository managerRepo = RepositoryManager.getManagerRepository();
-    
+    private final SuperAdminRepository superAdminRepo = RepositoryManager.getSuperAdminRepository();
+
     @Override
     public Pengguna login(String email, String password) {
 
@@ -28,6 +29,11 @@ public class AuthenticationService implements IAuthenticationService{
         for(Karyawan k : karyawanRepo.getAll()){
             if(k.getEmail().equals(email) && k.getPassword().equals(password)) {
                 return k;
+            }
+        for (SuperAdmin s : superAdminRepo.getAll()) {
+            if (s.getEmail().equals(email) && s.getPassword().equals(password)) {
+                return s;
+                }
             }
         }
         return null;
