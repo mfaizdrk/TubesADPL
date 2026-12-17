@@ -11,7 +11,6 @@ package com.mycompany.performia.task;
 import java.time.LocalDate;
 
 public class Tugas {
-
     private String idTugas;
     private String idKaryawan;
     private String judul;

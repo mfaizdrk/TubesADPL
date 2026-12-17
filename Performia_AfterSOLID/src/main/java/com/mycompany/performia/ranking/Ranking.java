@@ -43,8 +43,8 @@ public class Ranking {
         return divisi;
     }
     
-    public void setSkorAkhir(int skor){
-        this.skorAkhir = skorAkhir;
-    }
+//    public void setSkorAkhir(int skor){
+//        this.skorAkhir = skor;
+//    }
 
 }

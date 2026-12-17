@@ -39,12 +39,4 @@ public class AuthenticationService implements IAuthenticationService{
         return null;
     }
     
-    public KaryawanRepository getKaryawan(){
-        return karyawanRepo;
-    }
-    
-    public ManagerRepository getManager(){
-        return managerRepo;
-    }
-    
 }
