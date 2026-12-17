@@ -41,7 +41,7 @@ public class PanelRanking_GUI extends javax.swing.JPanel {
         
         model.setRowCount(0);
 
-        List<Ranking> rankingList = rankingService.generateRanking("Programmer");
+        List<Ranking> rankingList = rankingService.generateRanking(cbRanking.getSelectedItem().toString());
         
         for(int i = 0; i < rankingList.size(); i++){
             Ranking rank = rankingList.get(i);
