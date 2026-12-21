@@ -31,7 +31,7 @@ public class MainFrame_GUI_SuperAdmin extends javax.swing.JFrame {
         cardLayout = new CardLayout();
         panelMenu.setLayout(cardLayout);
 
-        dashboard = new PanelDashboard_GUI_SuperAdmin(superAdminAktif);
+        dashboard = new PanelDashboard_GUI_SuperAdmin(superAdminAktif, this);
         inbox = new PanelInbox_GUI_SuperAdmin(superAdminAktif);
         PanelRanking_GUI ranking = new PanelRanking_GUI();
 
@@ -132,6 +132,7 @@ public class MainFrame_GUI_SuperAdmin extends javax.swing.JFrame {
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void menuDashboardMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_menuDashboardMouseClicked
