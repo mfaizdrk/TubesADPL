@@ -13,12 +13,16 @@ public class Pengguna {
     private String nama;
     private String email;
     private String password;
+    private boolean diblokir;
+    private boolean prosesResetPassword;
     
     public Pengguna(String idUser, String nama, String email, String password) {
         this.idUser = idUser;
         this.nama = nama;
         this.email = email;
         this.password = password;
+        this.diblokir = false;
+        this.prosesResetPassword = false;
     }
     
     public String getIdUser(){
@@ -35,5 +39,25 @@ public class Pengguna {
     
     public String getPassword(){
         return password;
+    }
+    
+    public boolean getDiblokir(){
+        return diblokir;
+    }
+    
+    public boolean getProsesResetPassword(){
+        return prosesResetPassword;
+    }
+    
+    public void setPassword(String password){
+        this.password = password;
+    }
+    
+    public void setDiblokir(boolean diblokir){
+        this.diblokir = diblokir;
+    }
+    
+    public void setProsesResetPassword(boolean prosesResetPassword){
+        this.prosesResetPassword = prosesResetPassword;
     }
 }
