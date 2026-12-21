@@ -20,6 +20,10 @@ public class KaryawanRepository {
     public void add(Karyawan karyawan){
         dataKaryawan.add(karyawan);
     }
+
+    public boolean remove(Karyawan karyawan) {
+        return dataKaryawan.remove(karyawan);
+    }
     
     public List<Karyawan> getAll() {
         return dataKaryawan;
