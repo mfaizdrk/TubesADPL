@@ -18,6 +18,10 @@ public class ManagerRepository {
     public void add(Manajer manajer){
         dataManajer.add(manajer);
     }
+
+    public boolean remove(Manajer manajer) {
+        return dataManajer.remove(manajer);
+    }
     
     public List<Manajer> getAll() {
         return dataManajer;
