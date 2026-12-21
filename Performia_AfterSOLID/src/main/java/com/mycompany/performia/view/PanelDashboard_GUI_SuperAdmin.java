@@ -4,19 +4,62 @@
  */
 package com.mycompany.performia.view;
 
+import com.mycompany.performia.repository.KaryawanRepository;
+import com.mycompany.performia.repository.ManagerRepository;
+import com.mycompany.performia.repository.RepositoryManager;
+import com.mycompany.performia.repository.SuperAdminRepository;
+import com.mycompany.performia.user.Karyawan;
+import com.mycompany.performia.user.Manajer;
+import com.mycompany.performia.user.Pengguna;
 import com.mycompany.performia.user.SuperAdmin;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.ListSelectionModel;
+import javax.swing.table.DefaultTableModel;
+
 
 /**
  *
  * @author faizd
  */
 public class PanelDashboard_GUI_SuperAdmin extends javax.swing.JPanel {
-
+    private final java.awt.Frame parentFrame;
+    
+    KaryawanRepository karyawanRepo = RepositoryManager.getKaryawanRepository();
+    ManagerRepository managerRepo = RepositoryManager.getManagerRepository();
+    SuperAdminRepository superAdminRepo = RepositoryManager.getSuperAdminRepository();
+    
+    private DefaultTableModel model;
+    private final List<Pengguna> displayedUsers = new ArrayList<>();
+    
+    private DialogEditRole_GUI_SuperAdmin dialogEditRole;
+    private DialogResetPassword_GUI_SuperAdmin dialogResetPassword;
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PanelDashboard_GUI_SuperAdmin.class.getName());
+    
     /**
      * Creates new form PanelDashboard_GUI_SuperAdmin
      */
     public PanelDashboard_GUI_SuperAdmin(SuperAdmin superAdminAktif) {
+        this(superAdminAktif, null);
+    }
+
+    public PanelDashboard_GUI_SuperAdmin(SuperAdmin superAdminAktif, java.awt.Frame parentFrame) {
         initComponents();
+        this.parentFrame = parentFrame;
+        labelNama.setText("Selamat Datang, "+ superAdminAktif.getNama());
+        model = (DefaultTableModel) jTable1.getModel();
+        jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        jTable1.getSelectionModel().addListSelectionListener(event -> {
+            if (!event.getValueIsAdjusting()) {
+                boolean userSelected = jTable1.getSelectedRow() >= 0;
+                btnEditRole.setEnabled(userSelected);
+                //btnResetPassword.setEnabled(userSelected);
+            }
+        });
+        btnEditRole.setEnabled(false);
+        //btnResetPassword.setEnabled(false);
+        refreshUserTable();
     }
 
     /**
@@ -28,19 +71,162 @@ public class PanelDashboard_GUI_SuperAdmin extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        cbxFilterUser = new javax.swing.JComboBox<>();
+        lblFilterUser = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        lblUserManagement = new javax.swing.JLabel();
+        labelNama = new javax.swing.JLabel();
+        btnEditRole = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+
+        cbxFilterUser.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua", "Karyawan", "Manager", "Diblokir" }));
+        cbxFilterUser.addActionListener(this::cbxFilterUserActionPerformed);
+
+        lblFilterUser.setText("Filter User:");
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Nama", "Role", "Status"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(jTable1);
+
+        lblUserManagement.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblUserManagement.setText("User Management");
+
+        labelNama.setBackground(new java.awt.Color(255, 255, 255));
+        labelNama.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        labelNama.setForeground(new java.awt.Color(51, 51, 51));
+        labelNama.setText("SELAMAT DATANG, (NAMA) ");
+
+        btnEditRole.setText("Edit Role");
+        btnEditRole.addActionListener(this::btnEditRoleActionPerformed);
+
+        jLabel1.setText("(Klik untuk memilih user)");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 545, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblUserManagement)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 613, Short.MAX_VALUE)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                .addComponent(labelNama, javax.swing.GroupLayout.PREFERRED_SIZE, 390, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(btnEditRole)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(lblFilterUser)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(cbxFilterUser, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                        .addGap(21, 21, 21))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 393, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addComponent(labelNama, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(lblUserManagement)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(cbxFilterUser, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblFilterUser))
+                .addGap(1, 1, 1)
+                .addComponent(jLabel1)
+                .addGap(1, 1, 1)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnEditRole)
+                .addGap(19, 19, 19))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void cbxFilterUserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbxFilterUserActionPerformed
+        refreshUserTable();
+    }//GEN-LAST:event_cbxFilterUserActionPerformed
+
+    private void btnEditRoleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditRoleActionPerformed
+        Pengguna selectedUser = getSelectedUser();
+        if (selectedUser == null) {
+            return;
+        }
+        dialogEditRole = new DialogEditRole_GUI_SuperAdmin(parentFrame, true, selectedUser);
+        if (parentFrame != null) {
+            dialogEditRole.setLocationRelativeTo(parentFrame);
+        } else {
+            dialogEditRole.setLocationRelativeTo(this);
+        }
+        dialogEditRole.setVisible(true);
+        refreshUserTable();
+    }//GEN-LAST:event_btnEditRoleActionPerformed
+
+    private void refreshUserTable() {
+        model.setRowCount(0);
+        displayedUsers.clear();
+        btnEditRole.setEnabled(false);
+        //btnResetPassword.setEnabled(false);
+
+        String filter = (String) cbxFilterUser.getSelectedItem();
+        if ("Semua".equals(filter) || "Karyawan".equals(filter)) {
+            for (Karyawan karyawan : karyawanRepo.getAll()) {
+                addUserRow(karyawan, "Karyawan");
+            }
+        }
+        if ("Semua".equals(filter) || "Manager".equals(filter)) {
+            for (Manajer manager : managerRepo.getAll()) {
+                addUserRow(manager, "Manager");
+            }
+        }
+    }
+
+    private void addUserRow(Pengguna user, String role) {
+        displayedUsers.add(user);
+        model.addRow(new Object[]{user.getNama(), role, "Aktif"});
+    }
+
+    private Pengguna getSelectedUser() {
+        int selectedRow = jTable1.getSelectedRow();
+        if (selectedRow < 0) {
+            return null;
+        }
+        int modelRow = jTable1.convertRowIndexToModel(selectedRow);
+        return modelRow < displayedUsers.size() ? displayedUsers.get(modelRow) : null;
+    }
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnEditRole;
+    private javax.swing.JComboBox<String> cbxFilterUser;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JLabel labelNama;
+    private javax.swing.JLabel lblFilterUser;
+    private javax.swing.JLabel lblUserManagement;
     // End of variables declaration//GEN-END:variables
 }
