@@ -6,6 +6,7 @@ package com.mycompany.performia.repository;
 
 import com.mycompany.performia.announcement.Pengumuman;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -13,7 +14,7 @@ import java.util.List;
  * @author faizd
  */
 public class PengumumanRepository {
-    private final List<Pengumuman> dataPengumuman = new ArrayList<>();
+    private final List<Pengumuman> dataPengumuman = Collections.synchronizedList(new ArrayList<>());
     
     public void add(Pengumuman pengumuman){
         dataPengumuman.add(pengumuman);

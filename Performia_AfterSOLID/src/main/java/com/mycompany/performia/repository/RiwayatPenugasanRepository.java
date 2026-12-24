@@ -6,6 +6,7 @@ package com.mycompany.performia.repository;
 
 import com.mycompany.performia.task.RiwayatPenugasan;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -13,7 +14,7 @@ import java.util.List;
  * @author faizd
  */
 public class RiwayatPenugasanRepository {
-    private final List<RiwayatPenugasan> dataRiwayat = new ArrayList<>();
+    private final List<RiwayatPenugasan> dataRiwayat = Collections.synchronizedList(new ArrayList<>());
 
     public void add(RiwayatPenugasan riwayat) {
         dataRiwayat.add(riwayat);

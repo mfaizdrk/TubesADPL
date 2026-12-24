@@ -6,6 +6,7 @@ package com.mycompany.performia.repository;
 
 import com.mycompany.performia.user.Karyawan;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -13,7 +14,7 @@ import java.util.List;
  * @author faizd
  */
 public class KaryawanRepository {
-    private final List<Karyawan> dataKaryawan = new ArrayList<>();
+    private final List<Karyawan> dataKaryawan = Collections.synchronizedList(new ArrayList<>());
     private static final TugasRepository tugasRepo = new TugasRepository();
     private static final RiwayatPenugasanRepository riwayatTugasRepo = new RiwayatPenugasanRepository();
     

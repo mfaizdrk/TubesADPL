@@ -6,6 +6,7 @@ package com.mycompany.performia.repository;
 
 import com.mycompany.performia.task.Tugas;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -13,7 +14,7 @@ import java.util.List;
  * @author faizd
  */
 public class TugasRepository {
-    private final List<Tugas> dataTugas = new ArrayList<>();
+    private final List<Tugas> dataTugas = Collections.synchronizedList(new ArrayList<>());
     
     public void add(Tugas tugas) {
         dataTugas.add(tugas);

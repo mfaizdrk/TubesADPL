@@ -10,7 +10,6 @@ import com.mycompany.performia.repository.KaryawanRepository;
 import com.mycompany.performia.repository.RepositoryManager;
 import com.mycompany.performia.repository.TugasRepository;
 import com.mycompany.performia.service.ReviewService;
-import com.mycompany.performia.task.RiwayatPenugasan;
 import com.mycompany.performia.task.Tugas;
 import com.mycompany.performia.user.Manajer;
 import java.util.ArrayList;
