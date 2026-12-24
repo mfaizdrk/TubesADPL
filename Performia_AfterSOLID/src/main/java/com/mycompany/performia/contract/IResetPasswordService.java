@@ -10,10 +10,7 @@ package com.mycompany.performia.contract;
  */
 public interface IResetPasswordService {
 
-    void copyPassword();
     String generatePassword();
-    void resetPassword();
-    
     boolean apakahUserDiblokir();
     boolean chxBukaBlokirAkun();
     boolean passwordTerpakai();

@@ -6,7 +6,6 @@ package com.mycompany.performia;
 import com.mycompany.performia.repository.*;
 import com.mycompany.performia.user.*;
 import com.mycompany.performia.announcement.*;
-import java.util.Set;
 /**
  *
  * @author ARTHES
@@ -27,7 +26,6 @@ public class Performia {
         Manajer m2 = new Manajer("M02", "Farrel", "farrel@mail", "farrel123", "QA Tester");
         managerRepo.add(m1);
         managerRepo.add(m2);
-        //m2.setDiblokir(true);
         System.out.println("Stok dummy Manager berhasil dimuat!");
         
         Karyawan k1 = new Karyawan("K01", "Arthes", "arthes@mail", "arthes123", "UI/UX", 1100);
@@ -46,7 +44,6 @@ public class Performia {
         karyawanRepo.add(k6);
         karyawanRepo.add(k7);
         karyawanRepo.add(k8);
-        //k8.setDiblokir(true);
         System.out.println("Stok dummy Karyawan berhasil dimuat!");
         
         Pengumuman p1 = new Pengumuman("1", "Pengumuman Rapat Divisi", "");

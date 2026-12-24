@@ -24,18 +24,8 @@ public class ResetPasswordService implements IResetPasswordService{
     }
     
     @Override
-    public void copyPassword() {
-        
-    }
-    
-    @Override
     public String generatePassword() {
         return "ini harusnya random";
-    }
-    
-    @Override
-    public void resetPassword() {
-        
     }
 
     @Override
