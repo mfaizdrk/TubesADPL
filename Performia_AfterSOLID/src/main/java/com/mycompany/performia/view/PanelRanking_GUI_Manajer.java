@@ -47,14 +47,14 @@ public class PanelRanking_GUI_Manajer extends javax.swing.JPanel {
         List<Ranking> rankingList = rankingService.generateRanking(cbRanking.getSelectedItem().toString());
         
         for(int i = 0; i < rankingList.size(); i++){
-            Ranking rank = rankingList.get(i);
-            if(rank.getDivisi().equalsIgnoreCase(cbRanking.getSelectedItem().toString())){
+            Ranking r = rankingList.get(i);
+            if(r.getDivisi().equalsIgnoreCase(cbRanking.getSelectedItem().toString())){
                 model.addRow(new Object[]{ 
                 String.valueOf(i + 1),
-                rank.getNamaKaryawan(), 
-                rank.getPeriode(), 
-                rank.getSkorAkhir() + " XP", 
-                rank.getReward().getNamaReward()
+                r.getNamaKaryawan(), 
+                r.getPeriode(), 
+                r.getSkorAkhir() + " XP", 
+                r.getReward().getNamaReward()
             });
             }
         }
